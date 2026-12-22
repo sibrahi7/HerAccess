@@ -1,0 +1,7 @@
+# Shared folders are jointly owned (decisions log section 8): the other owner
+# confirms their side still works before a change merges.
+# Replace the handles below with Salma's and Ify's GitHub usernames, then
+# enable "Require review from Code Owners" on the main branch rule.
+#
+# /src/shared/ @sibrahi7 @IFY-GITHUB-USERNAME
+# /supabase/   @sibrahi7 @IFY-GITHUB-USERNAME

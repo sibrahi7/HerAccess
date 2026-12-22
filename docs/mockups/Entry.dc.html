@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Find a Bathroom with report link</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: #2c6b36;
+          }
+          a:hover {
+            color: #22562b;
+          }
+          .nav a {
+            color: #17201b;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.01em;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            border-bottom: 3px solid transparent;
+          }
+          .nav a:hover {
+            color: #2c6b36;
+          }
+          .nav a.cur {
+            color: #2c6b36;
+            border-bottom-color: #2c6b36;
+          }
+          .cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 0 22px;
+            border-radius: 8px;
+            background: #2c6b36;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+          }
+          .cta:hover {
+            background: #22562b;
+            color: #ffffff;
+          }
+          .cta:focus-visible,
+          .nav a:focus-visible {
+            outline: 3px solid #1d4f91;
+            outline-offset: 2px;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          min-height: 820px;
+          background: #ffffff;
+          font-family: 'Poppins', system-ui, sans-serif;
+          color: #17201b;
+        "
+      >
+        <header
+          style="
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 14px 32px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              justify-content: space-between;
+              gap: 8px 24px;
+            "
+          >
+            <span
+              style="
+                font-family: Georgia, 'Times New Roman', serif;
+                font-size: 20px;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                color: #17201b;
+              "
+              >Eastern Michigan University</span
+            >
+            <span style="font-size: 14px; color: #4a564f"
+              >EMU Today · Library · Maps · Calendar · Canvas · Email · myEmich</span
+            >
+          </div>
+          <span
+            style="
+              font-size: 44px;
+              font-weight: 500;
+              line-height: 1.1;
+              text-transform: uppercase;
+              color: #2c6b36;
+            "
+            >Changing the Cycle</span
+          >
+          <nav
+            class="nav"
+            aria-label="Changing the Cycle"
+            style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding-bottom: 6px"
+          >
+            <a href="#">Home</a>
+            <a href="#">What is period poverty?</a>
+            <a href="#" class="cur" aria-current="page">Find a bathroom</a>
+            <a href="#">Resources</a>
+            <a href="#">Partners</a>
+            <a href="#">News</a>
+            <a href="#">FAQ</a>
+            <a href="#">Support</a>
+            <a href="#">Contact</a>
+          </nav>
+        </header>
+
+        <div style="background: #f2f1ee; border-top: 1px solid #e3e2de">
+          <main
+            style="
+              max-width: 1280px;
+              margin: 0 auto;
+              padding: 36px 32px 56px;
+              display: flex;
+              flex-direction: column;
+              gap: 24px;
+            "
+          >
+            <h1 style="margin: 0; font-size: 32px; font-weight: 600">Find a Bathroom</h1>
+
+            <section
+              aria-labelledby="rep-h"
+              style="
+                background: #ffffff;
+                border: 1.5px solid #2c6b36;
+                border-radius: 12px;
+                padding: 24px 28px;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px 32px;
+              "
+            >
+              <div style="display: flex; gap: 16px; align-items: flex-start; flex: 1 1 420px">
+                <span
+                  style="
+                    flex: none;
+                    width: 48px;
+                    height: 48px;
+                    border-radius: 999px;
+                    background: #eef5ef;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                  "
+                >
+                  <svg
+                    width="26"
+                    height="26"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#2C6B36"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="3.5" width="16" height="17" rx="2.5"></rect>
+                    <rect
+                      x="7.5"
+                      y="15"
+                      width="9"
+                      height="2.5"
+                      rx="1"
+                      fill="#2C6B36"
+                      stroke="none"
+                    ></rect>
+                  </svg>
+                </span>
+                <div style="display: flex; flex-direction: column; gap: 4px">
+                  <h2 id="rep-h" style="margin: 0; font-size: 21px; font-weight: 600">
+                    Station empty or running low?
+                  </h2>
+                  <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3f4a44">
+                    Tell our volunteers which basket or dispenser needs restocking. No sign-in
+                    needed — it takes about 10 seconds.
+                  </p>
+                </div>
+              </div>
+              <a href="Main.dc.html" class="cta">
+                Report a station
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </a>
+            </section>
+
+            <div
+              style="
+                border: 2px dashed #b9c1bc;
+                border-radius: 12px;
+                min-height: 260px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 24px;
+                text-align: center;
+                font-size: 16px;
+                color: #4a564f;
+                background: #ffffff;
+              "
+            >
+              [Existing Find a Bathroom content: station list or map stays as it is]
+            </div>
+          </main>
+        </div>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":820}}'>
+      class Component extends DCLogic {
+        renderVals() {
+          return {};
+        }
+      }
+    </script>
+  </body>
+</html>

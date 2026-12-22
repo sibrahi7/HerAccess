@@ -1,0 +1,47 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-10-14T20:45:00Z" },
+  "title": "Changing the Cycle Reporting",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Student report form (mobile)",
+      "is_interactive": true
+    },
+    "Dashboard.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 1440,
+      "h": 1180,
+      "title": "WRC staff dashboard",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Email.dc.html": { "x": 1990, "y": 0, "w": 720, "h": 1180, "title": "Weekly summary email" },
+    "Entry.dc.html": {
+      "x": 0,
+      "y": 1300,
+      "w": 1440,
+      "h": 820,
+      "title": "Entry point on the existing site",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": ["Main.dc.html", "Dashboard.dc.html", "Email.dc.html", "Entry.dc.html"],
+  "notes": {
+    "title": {
+      "x": 0,
+      "y": -300,
+      "text": "Changing the Cycle — reporting prototype v1",
+      "kind": "title1",
+      "maxW": 2710
+    }
+  },
+  "designSystems": []
+}

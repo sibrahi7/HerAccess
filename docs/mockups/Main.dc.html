@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Report a product station</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: #2c6b36;
+          }
+          a:hover {
+            color: #22562b;
+          }
+          .sel {
+            width: 100%;
+            height: 48px;
+            box-sizing: border-box;
+            border: 1.5px solid #6f7b74;
+            border-radius: 10px;
+            padding: 0 12px;
+            font-family: inherit;
+            font-size: 16px;
+            color: #17201b;
+            background-color: #ffffff;
+          }
+          .sel:disabled {
+            background-color: #eef1ef;
+            color: #5b665f;
+            border-color: #c9d0cc;
+          }
+          .sel:focus-visible,
+          .btn:focus-visible,
+          .btn2:focus-visible,
+          .back:focus-visible {
+            outline: 3px solid #1d4f91;
+            outline-offset: 2px;
+          }
+          .opt {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            min-height: 60px;
+            padding: 10px 14px;
+            box-sizing: border-box;
+            border: 1.5px solid #c9d0cc;
+            border-radius: 12px;
+            background: #ffffff;
+            cursor: pointer;
+          }
+          .opt:focus-within {
+            outline: 3px solid #1d4f91;
+            outline-offset: 2px;
+          }
+          .opt.on {
+            border-color: #2c6b36;
+            background: #eef6f1;
+            box-shadow: inset 0 0 0 1px #2c6b36;
+          }
+          .opt input {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            accent-color: #2c6b36;
+            flex: none;
+          }
+          .btn {
+            width: 100%;
+            min-height: 52px;
+            border: 0;
+            border-radius: 10px;
+            background: #2c6b36;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+          }
+          .btn:hover {
+            background: #22562b;
+          }
+          .btn2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 52px;
+            box-sizing: border-box;
+            border: 1.5px solid #2c6b36;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #2c6b36;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            text-decoration: none;
+          }
+          .btn2:hover {
+            background: #eef6f1;
+            color: #22562b;
+          }
+          .dot {
+            flex: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 999px;
+            margin-top: 5px;
+          }
+          .dot-ok {
+            background: #2e9e52;
+            box-shadow: 0 0 0 4px #d3eedb;
+          }
+          .dot-low {
+            background: #c98a00;
+            box-shadow: 0 0 0 4px #fbe9bf;
+          }
+          .dot-empty {
+            background: #c0341a;
+            box-shadow: 0 0 0 4px #f8d7cf;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          width: 390px;
+          height: 844px;
+          overflow-y: auto;
+          box-sizing: border-box;
+          background: #f4f6f4;
+          font-family: 'Poppins', system-ui, sans-serif;
+          color: #17201b;
+        "
+      >
+        <header
+          style="
+            background: #ffffff;
+            padding: 12px 20px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-bottom: 1px solid #dde2de;
+          "
+        >
+          <span
+            style="
+              font-size: 12px;
+              font-weight: 500;
+              letter-spacing: 0.06em;
+              text-transform: uppercase;
+              color: #4a564f;
+            "
+            >Eastern Michigan University</span
+          >
+          <span
+            style="
+              font-size: 24px;
+              font-weight: 600;
+              line-height: 1.1;
+              letter-spacing: 0.01em;
+              text-transform: uppercase;
+              color: #2c6b36;
+            "
+            >Changing the Cycle</span
+          >
+          <a
+            href="#"
+            class="back"
+            style="
+              color: #2c6b36;
+              font-size: 14px;
+              font-weight: 500;
+              display: flex;
+              align-items: center;
+              gap: 4px;
+              min-height: 36px;
+              align-self: flex-start;
+            "
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+            Back to Find a Bathroom
+          </a>
+        </header>
+
+        <main style="padding: 20px 20px 32px; display: flex; flex-direction: column; gap: 16px">
+          <sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}">
+            <form
+              onSubmit="{{onSubmit}}"
+              novalidate="novalidate"
+              style="display: flex; flex-direction: column; gap: 20px"
+            >
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <h1 style="margin: 0; font-size: 25px; line-height: 1.2; font-weight: 700">
+                  Report a product station
+                </h1>
+                <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a564f">
+                  Let volunteers know which period-product stations need restocking. No sign-in
+                  needed — it takes about 10 seconds.
+                </p>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <label for="loc" style="font-size: 15px; font-weight: 600">Location</label>
+                <select
+                  id="loc"
+                  class="sel"
+                  value="{{loc}}"
+                  onChange="{{onLoc}}"
+                  aria-describedby="loc-hint"
+                >
+                  <option value="">Select a location</option>
+                  <sc-for list="{{locations}}" as="x" hint-placeholder-count="6">
+                    <option value="{{x.id}}">{{x.text}}</option>
+                  </sc-for>
+                </select>
+                <span id="loc-hint" style="font-size: 13px; color: #5b665f"
+                  >Listed by building, with the floor included.</span
+                >
+              </div>
+
+              <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+                <section
+                  aria-label="Current status of this location"
+                  aria-live="polite"
+                  style="
+                    background: #ffffff;
+                    border: 1px solid #d5dbd7;
+                    border-radius: 12px;
+                    padding: 14px 16px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 12px;
+                  "
+                >
+                  <sc-if value="{{isOk}}" hint-placeholder-val="{{ true }}">
+                    <div style="display: flex; align-items: flex-start; gap: 12px">
+                      <span class="dot dot-ok" aria-hidden="true"></span>
+                      <div style="display: flex; flex-direction: column; gap: 2px">
+                        <span style="font-size: 16px; font-weight: 600; color: #1b5e3a"
+                          >Products available</span
+                        >
+                        <span style="font-size: 14px; color: #4a564f"
+                          >No reports since it was last restocked.</span
+                        >
+                      </div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{isLow}}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; align-items: flex-start; gap: 12px">
+                      <span class="dot dot-low" aria-hidden="true"></span>
+                      <div style="display: flex; flex-direction: column; gap: 2px">
+                        <span style="font-size: 16px; font-weight: 600; color: #7a4b00"
+                          >Reported running low</span
+                        >
+                        <span style="font-size: 14px; color: #4a564f"
+                          >Last student report: {{lastReport}}</span
+                        >
+                      </div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; align-items: flex-start; gap: 12px">
+                      <span class="dot dot-empty" aria-hidden="true"></span>
+                      <div style="display: flex; flex-direction: column; gap: 2px">
+                        <span style="font-size: 16px; font-weight: 600; color: #a1260d"
+                          >Reported empty</span
+                        >
+                        <span style="font-size: 14px; color: #4a564f"
+                          >Last student report: {{lastReport}}</span
+                        >
+                      </div>
+                    </div>
+                  </sc-if>
+
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 8px;
+                      padding-top: 10px;
+                      border-top: 1px solid #e3e8e5;
+                      font-size: 14px;
+                    "
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#1D4F91"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      style="flex: none"
+                    >
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M12 7v5l3 2"></path>
+                    </svg>
+                    <span
+                      >Last restocked <strong style="font-weight: 600">{{restocked}}</strong>
+                      <span style="color: #5b665f">· confirmed by WRC staff</span></span
+                    >
+                  </div>
+
+                  <sc-if value="{{showAlt}}" hint-placeholder-val="{{ false }}">
+                    <div
+                      style="
+                        background: #eef6f1;
+                        border-radius: 10px;
+                        padding: 12px 14px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 6px;
+                      "
+                    >
+                      <span style="font-size: 13px; font-weight: 600; color: #22562b"
+                        >{{altHeading}}</span
+                      >
+                      <span style="font-size: 16px; font-weight: 600">{{alt.name}}</span>
+                      <span
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 8px;
+                          font-size: 14px;
+                          color: #3f4a44;
+                        "
+                      >
+                        <span
+                          class="dot dot-ok"
+                          style="width: 10px; height: 10px"
+                          aria-hidden="true"
+                        ></span>
+                        Products available · {{alt.dist}}
+                      </span>
+                      <span style="font-size: 13px; color: #4a564f"
+                        >Last restocked {{alt.restocked}}</span
+                      >
+                      <a
+                        href="#"
+                        style="
+                          font-size: 14px;
+                          font-weight: 600;
+                          min-height: 36px;
+                          display: inline-flex;
+                          align-items: center;
+                          align-self: flex-start;
+                        "
+                        >Open in campus map</a
+                      >
+                    </div>
+                  </sc-if>
+
+                  <span style="font-size: 12px; color: #5b665f"
+                    >Status comes from student reports and may have changed since.</span
+                  >
+                </section>
+              </sc-if>
+
+              <fieldset
+                style="
+                  border: 0;
+                  margin: 0;
+                  padding: 0;
+                  min-width: 0;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 10px;
+                "
+              >
+                <legend style="padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 600">
+                  Stock level
+                </legend>
+
+                <label class="opt {{clsE}}">
+                  <input
+                    type="radio"
+                    name="stock"
+                    value="EMPTY"
+                    checked="{{chkE}}"
+                    onChange="{{pickE}}"
+                  />
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#A1260D"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="3.5" width="16" height="17" rx="2.5"></rect>
+                    <path d="M8 17h8" stroke-dasharray="2 2"></path>
+                  </svg>
+                  <span style="display: flex; flex-direction: column; gap: 1px">
+                    <span style="font-size: 16px; font-weight: 600">Empty</span>
+                    <span style="font-size: 14px; color: #4a564f">No products left</span>
+                  </span>
+                </label>
+
+                <label class="opt {{clsL}}">
+                  <input
+                    type="radio"
+                    name="stock"
+                    value="LOW"
+                    checked="{{chkL}}"
+                    onChange="{{pickL}}"
+                  />
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#7A4B00"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="3.5" width="16" height="17" rx="2.5"></rect>
+                    <rect
+                      x="7.5"
+                      y="15"
+                      width="9"
+                      height="2.5"
+                      rx="1"
+                      fill="#7A4B00"
+                      stroke="none"
+                    ></rect>
+                  </svg>
+                  <span style="display: flex; flex-direction: column; gap: 1px">
+                    <span style="font-size: 16px; font-weight: 600">Running low</span>
+                    <span style="font-size: 14px; color: #4a564f">Only a few left</span>
+                  </span>
+                </label>
+
+                <label class="opt {{clsS}}">
+                  <input
+                    type="radio"
+                    name="stock"
+                    value="STOCKED"
+                    checked="{{chkS}}"
+                    onChange="{{pickS}}"
+                  />
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#1B5E3A"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="3.5" width="16" height="17" rx="2.5"></rect>
+                    <rect
+                      x="7.5"
+                      y="15"
+                      width="9"
+                      height="2.5"
+                      rx="1"
+                      fill="#1B5E3A"
+                      stroke="none"
+                    ></rect>
+                    <rect
+                      x="7.5"
+                      y="11"
+                      width="9"
+                      height="2.5"
+                      rx="1"
+                      fill="#1B5E3A"
+                      stroke="none"
+                    ></rect>
+                    <rect
+                      x="7.5"
+                      y="7"
+                      width="9"
+                      height="2.5"
+                      rx="1"
+                      fill="#1B5E3A"
+                      stroke="none"
+                    ></rect>
+                  </svg>
+                  <span style="display: flex; flex-direction: column; gap: 1px">
+                    <span style="font-size: 16px; font-weight: 600">Stocked</span>
+                    <span style="font-size: 14px; color: #4a564f">Plenty available</span>
+                  </span>
+                </label>
+              </fieldset>
+
+              <sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}">
+                <div
+                  role="alert"
+                  style="
+                    display: flex;
+                    gap: 10px;
+                    align-items: flex-start;
+                    padding: 12px 14px;
+                    border-radius: 10px;
+                    background: #fdece8;
+                    color: #8a1f0b;
+                    font-size: 15px;
+                    line-height: 1.4;
+                  "
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                    style="flex: none; margin-top: 1px"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7.5v5.5M12 16.5v.01"></path>
+                  </svg>
+                  <span>{{err}}</span>
+                </div>
+              </sc-if>
+
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <button type="submit" class="btn">Submit report</button>
+                <p
+                  style="
+                    margin: 0;
+                    font-size: 13px;
+                    line-height: 1.45;
+                    color: #5b665f;
+                    text-align: center;
+                  "
+                >
+                  We don't collect your name, email or device information.
+                </p>
+              </div>
+            </form>
+          </sc-if>
+
+          <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+            <section
+              role="status"
+              aria-labelledby="done-h"
+              style="display: flex; flex-direction: column; gap: 20px; padding-top: 8px"
+            >
+              <div
+                style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px"
+              >
+                <div
+                  style="
+                    width: 52px;
+                    height: 52px;
+                    border-radius: 999px;
+                    background: #e4f3ea;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                  "
+                >
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#1B5E3A"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6L9 17l-5-5"></path>
+                  </svg>
+                </div>
+                <h1
+                  id="done-h"
+                  style="margin: 0; font-size: 25px; line-height: 1.2; font-weight: 700"
+                >
+                  Thanks — report received
+                </h1>
+              </div>
+
+              <dl
+                style="
+                  margin: 0;
+                  padding: 16px;
+                  border-radius: 12px;
+                  background: #ffffff;
+                  border: 1px solid #d5dbd7;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 14px;
+                "
+              >
+                <div style="display: flex; flex-direction: column; gap: 2px">
+                  <dt style="font-size: 13px; font-weight: 600; color: #5b665f">Location</dt>
+                  <dd style="margin: 0; font-size: 16px; line-height: 1.4">{{locText}}</dd>
+                  <dd style="margin: 0; font-size: 14px; color: #4a564f">{{typeText}}</dd>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 2px">
+                  <dt style="font-size: 13px; font-weight: 600; color: #5b665f">You reported</dt>
+                  <dd style="margin: 0; font-size: 16px">{{condText}}</dd>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 2px">
+                  <dt style="font-size: 13px; font-weight: 600; color: #5b665f">Submitted</dt>
+                  <dd style="margin: 0; font-size: 16px">{{sent}}</dd>
+                </div>
+              </dl>
+
+              <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a564f">
+                Volunteers review reports regularly. Restocking may not happen right away.
+              </p>
+
+              <sc-if value="{{showDoneAlt}}" hint-placeholder-val="{{ false }}">
+                <div
+                  style="
+                    background: #eef6f1;
+                    border-radius: 12px;
+                    padding: 14px 16px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 6px;
+                  "
+                >
+                  <span style="font-size: 13px; font-weight: 600; color: #22562b"
+                    >Need products now? Nearest stocked location</span
+                  >
+                  <span style="font-size: 16px; font-weight: 600">{{alt.name}}</span>
+                  <span
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 8px;
+                      font-size: 14px;
+                      color: #3f4a44;
+                    "
+                  >
+                    <span
+                      class="dot dot-ok"
+                      style="width: 10px; height: 10px; margin-top: 0"
+                      aria-hidden="true"
+                    ></span>
+                    Products available · {{alt.dist}}
+                  </span>
+                  <span style="font-size: 13px; color: #4a564f"
+                    >Last restocked {{alt.restocked}}</span
+                  >
+                  <a
+                    href="#"
+                    style="
+                      font-size: 14px;
+                      font-weight: 600;
+                      min-height: 36px;
+                      display: inline-flex;
+                      align-items: center;
+                      align-self: flex-start;
+                    "
+                    >Open in campus map</a
+                  >
+                </div>
+              </sc-if>
+
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <button type="button" class="btn" onClick="{{reset}}">
+                  Report another station
+                </button>
+                <a href="#" class="btn2">Back to Changing the Cycle</a>
+              </div>
+            </section>
+          </sc-if>
+
+          <p style="margin: 8px 0 0; font-size: 12px; color: #5b665f; text-align: center">
+            Prototype · building and restroom names are placeholders
+          </p>
+        </main>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+      class Component extends DCLogic {
+        constructor(props) {
+          super(props);
+          this.state = { loc: '', st: '', done: false, err: '', sent: '' };
+        }
+        dir() {
+          return [
+            { id: 'PLH-A-1', b: 'A', building: 'Building A (placeholder)', where: 'Floor 1 restroom', type: 'Wall dispenser', x: 0, y: 0, status: 'EMPTY', restock: '2026-10-02T15:15:00-04:00', report: '2026-10-13T14:10:00-04:00' },
+            { id: 'PLH-A-2', b: 'A', building: 'Building A (placeholder)', where: 'Floor 2 restroom', type: 'Basket', x: 0, y: 0, status: 'OK', restock: '2026-10-08T09:05:00-04:00', report: '' },
+            { id: 'PLH-B-0', b: 'B', building: 'Building B (placeholder)', where: 'Ground floor restroom', type: 'Wall dispenser', x: 220, y: 40, status: 'LOW', restock: '2026-09-28T14:00:00-04:00', report: '2026-10-14T10:45:00-04:00' },
+            { id: 'PLH-C-1', b: 'C', building: 'Building C (placeholder)', where: 'Floor 1 restroom', type: 'Basket', x: 380, y: -60, status: 'OK', restock: '2026-10-12T13:40:00-04:00', report: '' },
+            { id: 'PLH-C-3', b: 'C', building: 'Building C (placeholder)', where: 'Floor 3 restroom', type: 'Wall dispenser', x: 380, y: -60, status: 'EMPTY', restock: '2026-10-05T10:10:00-04:00', report: '2026-10-14T15:58:00-04:00' },
+            { id: 'PLH-D-2', b: 'D', building: 'Building D (placeholder)', where: 'Floor 2 restroom', type: 'Basket', x: 150, y: 260, status: 'OK', restock: '2026-10-10T10:20:00-04:00', report: '' }
+          ];
+        }
+        nearest(so) {
+          if (!so) return null;
+          const fmt = function (t) { return new Date(t).toLocaleString('en-US', { timeZone: 'America/Detroit', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
+          const cands = this.dir().filter(function (x) { return x.id !== so.id && x.status === 'OK'; }).map(function (x) {
+            const same = x.b === so.b;
+            const d = same ? 0 : Math.sqrt(Math.pow(x.x - so.x, 2) + Math.pow(x.y - so.y, 2));
+            return { x: x, same: same, d: d };
+          }).sort(function (p, q) { return p.d - q.d; });
+          if (!cands.length) return null;
+          const c = cands[0];
+          return {
+            name: c.x.building + ' — ' + c.x.where,
+            dist: c.same ? 'Same building' : 'About ' + Math.max(1, Math.round(c.d / 80)) + ' min walk',
+            restocked: fmt(c.x.restock)
+          };
+        }
+        renderVals() {
+          const st = this.state;
+          const dir = this.dir();
+          const so = dir.find(function (x) { return x.id === st.loc; }) || null;
+          const fmtT = function (t) { return t ? new Date(t).toLocaleString('en-US', { timeZone: 'America/Detroit', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''; };
+          const alt = this.nearest(so);
+          const isEmpty = !!so && so.status === 'EMPTY';
+          const isLow = !!so && so.status === 'LOW';
+          const labels = { EMPTY: 'Empty — no products left', LOW: 'Running low — only a few left', STOCKED: 'Stocked — plenty available' };
+          const self = this;
+          const pick = function (v) { return function () { self.setState({ st: v, err: '' }); }; };
+          return {
+            locations: dir.map(function (x) { return { id: x.id, text: x.building + ' — ' + x.where }; }),
+            loc: st.loc,
+            onLoc: function (e) { self.setState({ loc: e.target.value, err: '' }); },
+            hasSel: !!so,
+            isOk: !!so && so.status === 'OK',
+            isLow: isLow,
+            isEmpty: isEmpty,
+            lastReport: so ? fmtT(so.report) : '',
+            restocked: so ? fmtT(so.restock) : '',
+            alt: alt || { name: '', dist: '', restocked: '' },
+            showAlt: !!alt && (isEmpty || isLow),
+            altHeading: isEmpty ? 'Try the nearest stocked location' : 'If it’s empty when you get there, try',
+            showDoneAlt: !!alt && (st.st === 'EMPTY' || st.st === 'LOW'),
+            chkE: st.st === 'EMPTY', chkL: st.st === 'LOW', chkS: st.st === 'STOCKED',
+            clsE: st.st === 'EMPTY' ? 'on' : '', clsL: st.st === 'LOW' ? 'on' : '', clsS: st.st === 'STOCKED' ? 'on' : '',
+            pickE: pick('EMPTY'), pickL: pick('LOW'), pickS: pick('STOCKED'),
+            showForm: !st.done, done: st.done,
+            hasErr: !!st.err, err: st.err,
+            onSubmit: function (e) {
+              if (e && e.preventDefault) e.preventDefault();
+              const miss = [];
+              if (!so) miss.push('a location');
+              if (!st.st) miss.push('a stock level');
+              if (miss.length) { self.setState({ err: 'Please choose ' + miss.join(' and ') + '.' }); return; }
+              const sent = new Date().toLocaleString('en-US', { timeZone: 'America/Detroit', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+              self.setState({ done: true, err: '', sent: sent });
+            },
+            locText: so ? so.building + ' — ' + so.where : '',
+            typeText: so ? so.type : '',
+            condText: labels[st.st] || '',
+            sent: st.sent,
+            reset: function () { self.setState({ loc: '', st: '', done: false, err: '', sent: '' }); }
+          };
+        }
+      }
+    </script>
+  </body>
+</html>

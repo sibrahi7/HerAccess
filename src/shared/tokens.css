@@ -1,0 +1,53 @@
+/* Design tokens: decisions log section 7. Jointly owned. */
+:root {
+  --green: #2c6b36;
+  --green-hover: #22562b;
+  --text: #17201b;
+  --text-secondary: #4a564f;
+  --text-muted: #5b665f;
+  --page-bg: #f4f6f4;
+  --card-bg: #ffffff;
+  --card-border: #d5dbd7;
+  --focus: #1d4f91;
+
+  --red-text: #a1260d;
+  --red-bg: #fdece8;
+  --amber-text: #7a4b00;
+  --amber-bg: #fff1d1;
+  --green-text: #1b5e3a;
+  --green-bg: #e4f3ea;
+  --staff-chip-bg: #1d4f91;
+  --staff-chip-text: #ffffff;
+
+  --radius: 10px;
+  --tap-min: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text);
+  /* Poppins is self-hosted in Phase 4a; system fallback until then. */
+  font-family: Poppins, system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.shell {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.shell-note {
+  color: var(--text-secondary);
+}

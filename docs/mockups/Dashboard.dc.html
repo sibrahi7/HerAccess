@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>WRC station reports dashboard</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: #2c6b36;
+          }
+          a:hover {
+            color: #22562b;
+          }
+          .sel {
+            height: 44px;
+            min-width: 200px;
+            box-sizing: border-box;
+            border: 1.5px solid #6f7b74;
+            border-radius: 8px;
+            padding: 0 10px;
+            font-family: inherit;
+            font-size: 15px;
+            color: #17201b;
+            background-color: #ffffff;
+          }
+          .trow {
+            display: grid;
+            grid-template-columns: minmax(150px, 1.15fr) minmax(96px, 0.7fr) minmax(
+                180px,
+                1.35fr
+              ) minmax(170px, 1.15fr) minmax(130px, 0.95fr) minmax(130px, 0.9fr) minmax(
+                190px,
+                1.3fr
+              ) 210px;
+            column-gap: 16px;
+            align-items: center;
+            padding: 14px 20px;
+          }
+          .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+          }
+          .st-empty {
+            background: #fdece8;
+            color: #a1260d;
+          }
+          .st-low {
+            background: #fff1d1;
+            color: #7a4b00;
+          }
+          .st-ok {
+            background: #e4f3ea;
+            color: #1b5e3a;
+          }
+          .st-none {
+            background: #eef1ef;
+            color: #4a564f;
+          }
+          .chip-student {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #4a564f;
+            border: 1px solid #8a968f;
+            border-radius: 6px;
+            padding: 1px 7px;
+            white-space: nowrap;
+          }
+          .chip-staff {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            background: #1d4f91;
+            border-radius: 6px;
+            padding: 2px 7px;
+            white-space: nowrap;
+          }
+          .btn-p {
+            min-height: 44px;
+            padding: 0 16px;
+            border: 0;
+            border-radius: 8px;
+            background: #2c6b36;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+          }
+          .btn-p:hover {
+            background: #22562b;
+          }
+          .btn-s {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 44px;
+            padding: 0 12px;
+            border: 1.5px solid #8a968f;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #17201b;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+          }
+          .btn-s:hover {
+            background: #f1f4f2;
+          }
+          .btn-p:focus-visible,
+          .btn-s:focus-visible,
+          .sel:focus-visible,
+          .note:focus-visible,
+          .hdr a:focus-visible {
+            outline: 3px solid #1d4f91;
+            outline-offset: 2px;
+          }
+          .note {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1.5px solid #6f7b74;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 15px;
+            resize: vertical;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          min-height: 1180px;
+          background: #f4f6f4;
+          font-family: 'Poppins', system-ui, sans-serif;
+          color: #17201b;
+          position: relative;
+        "
+      >
+        <header class="hdr" style="background: #ffffff; border-bottom: 1px solid #dde2de">
+          <div
+            style="
+              max-width: 1280px;
+              margin: 0 auto;
+              padding: 14px 32px;
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              justify-content: space-between;
+              gap: 12px 24px;
+            "
+          >
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span
+                style="
+                  font-size: 12px;
+                  font-weight: 500;
+                  letter-spacing: 0.06em;
+                  text-transform: uppercase;
+                  color: #4a564f;
+                "
+                >Eastern Michigan University · Women's Resource Center</span
+              >
+              <span
+                style="
+                  font-size: 22px;
+                  font-weight: 600;
+                  text-transform: uppercase;
+                  letter-spacing: 0.01em;
+                  color: #2c6b36;
+                "
+                >Changing the Cycle
+                <span
+                  style="
+                    font-size: 15px;
+                    font-weight: 500;
+                    text-transform: none;
+                    letter-spacing: 0;
+                    color: #17201b;
+                  "
+                  >· Staff dashboard</span
+                ></span
+              >
+            </div>
+            <div
+              style="display: flex; align-items: center; gap: 16px; font-size: 14px; color: #4a564f"
+            >
+              <span
+                >Signed in with EMU sign-in as
+                <strong style="color: #17201b; font-weight: 600">[staff email]</strong></span
+              >
+              <a
+                href="#"
+                style="
+                  font-weight: 500;
+                  min-height: 44px;
+                  display: inline-flex;
+                  align-items: center;
+                "
+                >Sign out</a
+              >
+            </div>
+          </div>
+        </header>
+
+        <main
+          style="
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 28px 32px 56px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              align-items: flex-end;
+              justify-content: space-between;
+              gap: 12px;
+            "
+          >
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <h1 style="margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2">
+                Station reports
+              </h1>
+              <p style="margin: 0; font-size: 15px; color: #4a564f">
+                Conditions reported by students and restocks confirmed by WRC staff. Data as of
+                {{asOf}}.
+              </p>
+            </div>
+            <span
+              style="
+                font-size: 13px;
+                color: #4a564f;
+                border: 1px dashed #8a968f;
+                border-radius: 999px;
+                padding: 4px 12px;
+              "
+              >Prototype · placeholder locations and staff</span
+            >
+          </div>
+
+          <section
+            aria-label="Summary"
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+              gap: 16px;
+            "
+          >
+            <div
+              style="
+                background: #ffffff;
+                border: 1px solid #d5dbd7;
+                border-radius: 12px;
+                padding: 18px 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+              "
+            >
+              <span style="font-size: 14px; font-weight: 500; color: #4a564f">Needs attention</span>
+              <span
+                style="
+                  font-size: 38px;
+                  font-weight: 600;
+                  line-height: 1.1;
+                  font-variant-numeric: tabular-nums;
+                "
+                >{{needsN}}</span
+              >
+              <span style="font-size: 13px; color: #5b665f"
+                >Latest report is Empty or Running low, not yet restocked</span
+              >
+            </div>
+            <div
+              style="
+                background: #ffffff;
+                border: 1px solid #d5dbd7;
+                border-radius: 12px;
+                padding: 18px 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+              "
+            >
+              <span
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  font-size: 14px;
+                  font-weight: 500;
+                  color: #4a564f;
+                "
+                ><span class="badge st-empty" style="font-size: 12px; padding: 2px 8px">Empty</span>
+                Reported empty</span
+              >
+              <span
+                style="
+                  font-size: 38px;
+                  font-weight: 600;
+                  line-height: 1.1;
+                  font-variant-numeric: tabular-nums;
+                  color: #a1260d;
+                "
+                >{{emptyN}}</span
+              >
+              <span style="font-size: 13px; color: #5b665f">Stations</span>
+            </div>
+            <div
+              style="
+                background: #ffffff;
+                border: 1px solid #d5dbd7;
+                border-radius: 12px;
+                padding: 18px 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+              "
+            >
+              <span
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  font-size: 14px;
+                  font-weight: 500;
+                  color: #4a564f;
+                "
+                ><span class="badge st-low" style="font-size: 12px; padding: 2px 8px">Low</span>
+                Reported running low</span
+              >
+              <span
+                style="
+                  font-size: 38px;
+                  font-weight: 600;
+                  line-height: 1.1;
+                  font-variant-numeric: tabular-nums;
+                  color: #7a4b00;
+                "
+                >{{lowN}}</span
+              >
+              <span style="font-size: 13px; color: #5b665f">Stations</span>
+            </div>
+            <div
+              style="
+                background: #ffffff;
+                border: 1px solid #d5dbd7;
+                border-radius: 12px;
+                padding: 18px 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+              "
+            >
+              <span
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  font-size: 14px;
+                  font-weight: 500;
+                  color: #4a564f;
+                "
+                ><span class="chip-staff">Staff confirmed</span> Restocked</span
+              >
+              <span
+                style="
+                  font-size: 38px;
+                  font-weight: 600;
+                  line-height: 1.1;
+                  font-variant-numeric: tabular-nums;
+                  color: #1d4f91;
+                "
+                >{{restocked7}}</span
+              >
+              <span style="font-size: 13px; color: #5b665f"
+                >Stations restocked in the last 7 days</span
+              >
+            </div>
+          </section>
+
+          <section
+            aria-label="Filters"
+            style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 20px"
+          >
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <label for="f-b" style="font-size: 14px; font-weight: 600">Building</label>
+              <select id="f-b" class="sel" value="{{fb}}" onChange="{{onFb}}">
+                <option value="all">All buildings</option>
+                <option value="A">Building A (placeholder)</option>
+                <option value="B">Building B (placeholder)</option>
+                <option value="C">Building C (placeholder)</option>
+              </select>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <label for="f-s" style="font-size: 14px; font-weight: 600">Stock status</label>
+              <select id="f-s" class="sel" value="{{fs}}" onChange="{{onFs}}">
+                <option value="attention">Needs attention</option>
+                <option value="EMPTY">Empty</option>
+                <option value="LOW">Running low</option>
+                <option value="STOCKED">Stocked (student report)</option>
+                <option value="NONE">No open reports</option>
+                <option value="all">All statuses</option>
+              </select>
+            </div>
+            <span aria-live="polite" style="font-size: 14px; color: #4a564f; padding-bottom: 12px"
+              >{{shownText}}</span
+            >
+            <div
+              style="
+                flex: 1 1 320px;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 8px 20px;
+                font-size: 13px;
+                color: #4a564f;
+                padding-bottom: 10px;
+              "
+            >
+              <span style="display: inline-flex; align-items: center; gap: 8px"
+                ><span class="chip-student">Student report</span> Condition a student reported; may
+                have changed since</span
+              >
+              <span style="display: inline-flex; align-items: center; gap: 8px"
+                ><span class="chip-staff">Staff confirmed</span> Restock logged by signed-in WRC
+                staff</span
+              >
+            </div>
+          </section>
+
+          <section
+            aria-label="Stations"
+            style="
+              background: #ffffff;
+              border: 1px solid #d5dbd7;
+              border-radius: 12px;
+              overflow: hidden;
+            "
+          >
+            <div style="overflow-x: auto">
+              <div role="table" aria-label="Stations and latest reports" style="min-width: 1180px">
+                <div
+                  role="row"
+                  class="trow"
+                  style="
+                    background: #eef1ef;
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: #3f4a44;
+                    padding-top: 12px;
+                    padding-bottom: 12px;
+                  "
+                >
+                  <span role="columnheader">Building</span>
+                  <span role="columnheader">Floor</span>
+                  <span role="columnheader">Station</span>
+                  <span role="columnheader">Latest reported status</span>
+                  <span role="columnheader">Reports since restock</span>
+                  <span role="columnheader">Latest report</span>
+                  <span role="columnheader">Last restock</span>
+                  <span role="columnheader">Actions</span>
+                </div>
+
+                <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+                  <div style="border-top: 1px solid #e3e8e5">
+                    <div role="row" class="trow">
+                      <span role="cell" style="font-size: 15px; font-weight: 600"
+                        >{{r.building}}</span
+                      >
+                      <span role="cell" style="font-size: 15px">{{r.floor}}</span>
+                      <span role="cell" style="display: flex; flex-direction: column; gap: 2px">
+                        <span style="font-size: 15px">{{r.station}}</span>
+                        <span style="font-size: 13px; color: #5b665f">{{r.type}}</span>
+                      </span>
+                      <span
+                        role="cell"
+                        style="
+                          display: flex;
+                          flex-direction: column;
+                          align-items: flex-start;
+                          gap: 6px;
+                        "
+                      >
+                        <span class="badge {{r.statusCls}}">{{r.statusLabel}}</span>
+                        <sc-if value="{{r.hasStatus}}" hint-placeholder-val="{{ true }}">
+                          <span class="chip-student">Student report</span>
+                        </sc-if>
+                        <sc-if value="{{r.older}}" hint-placeholder-val="{{ false }}">
+                          <span style="font-size: 12px; color: #7a4b00"
+                            >Last report over 7 days ago</span
+                          >
+                        </sc-if>
+                      </span>
+                      <span role="cell" style="display: flex; flex-direction: column; gap: 2px">
+                        <span style="font-size: 15px; font-variant-numeric: tabular-nums"
+                          >{{r.countText}}</span
+                        >
+                        <span style="font-size: 13px; color: #5b665f">{{r.rangeText}}</span>
+                      </span>
+                      <span role="cell" style="font-size: 15px; font-variant-numeric: tabular-nums"
+                        >{{r.latestText}}</span
+                      >
+                      <span
+                        role="cell"
+                        style="
+                          display: flex;
+                          flex-direction: column;
+                          align-items: flex-start;
+                          gap: 4px;
+                        "
+                      >
+                        <sc-if value="{{r.hasRestock}}" hint-placeholder-val="{{ true }}">
+                          <span class="chip-staff">
+                            <svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="3"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M20 6L9 17l-5-5"></path>
+                            </svg>
+                            Staff confirmed
+                          </span>
+                          <span style="font-size: 14px; font-variant-numeric: tabular-nums"
+                            >{{r.restockText}}</span
+                          >
+                          <span style="font-size: 13px; color: #5b665f">by {{r.restockBy}}</span>
+                        </sc-if>
+                        <sc-if value="{{r.noRestock}}" hint-placeholder-val="{{ false }}">
+                          <span style="font-size: 14px; color: #5b665f">No restock logged</span>
+                        </sc-if>
+                      </span>
+                      <span role="cell" style="display: flex; flex-wrap: wrap; gap: 8px">
+                        <sc-if value="{{r.needs}}" hint-placeholder-val="{{ true }}">
+                          <button
+                            type="button"
+                            class="btn-p"
+                            onClick="{{r.mark}}"
+                            aria-label="{{r.markLabel}}"
+                          >
+                            Mark restocked
+                          </button>
+                        </sc-if>
+                        <button
+                          type="button"
+                          class="btn-s"
+                          onClick="{{r.toggle}}"
+                          aria-expanded="{{r.ariaExp}}"
+                          aria-label="{{r.histLabel}}"
+                        >
+                          History
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.4"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M6 9l6 6 6-6"></path>
+                          </svg>
+                        </button>
+                      </span>
+                    </div>
+
+                    <sc-if value="{{r.isOpen}}" hint-placeholder-val="{{ false }}">
+                      <div
+                        style="
+                          background: #f8faf9;
+                          border-top: 1px dashed #d5dbd7;
+                          padding: 16px 20px 20px 20px;
+                        "
+                      >
+                        <h3
+                          style="
+                            margin: 0 0 12px;
+                            font-size: 14px;
+                            font-weight: 600;
+                            color: #3f4a44;
+                          "
+                        >
+                          Update history · {{r.building}} · {{r.floor}} · {{r.station}}
+                        </h3>
+                        <ol
+                          style="
+                            list-style: none;
+                            margin: 0;
+                            padding: 0;
+                            display: flex;
+                            flex-direction: column;
+                            gap: 12px;
+                            max-width: 760px;
+                          "
+                        >
+                          <sc-for list="{{r.hist}}" as="h" hint-placeholder-count="3">
+                            <li style="display: flex; gap: 12px; align-items: flex-start">
+                              <sc-if value="{{h.student}}" hint-placeholder-val="{{ true }}">
+                                <span
+                                  style="
+                                    flex: none;
+                                    width: 30px;
+                                    height: 30px;
+                                    border-radius: 999px;
+                                    border: 1.5px solid #8a968f;
+                                    background: #ffffff;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                  "
+                                >
+                                  <svg
+                                    width="15"
+                                    height="15"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#4A564F"
+                                    stroke-width="2.2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                  >
+                                    <circle cx="12" cy="8" r="4"></circle>
+                                    <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path>
+                                  </svg>
+                                </span>
+                              </sc-if>
+                              <sc-if value="{{h.staff}}" hint-placeholder-val="{{ false }}">
+                                <span
+                                  style="
+                                    flex: none;
+                                    width: 30px;
+                                    height: 30px;
+                                    border-radius: 999px;
+                                    background: #1d4f91;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                  "
+                                >
+                                  <svg
+                                    width="15"
+                                    height="15"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#FFFFFF"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                  >
+                                    <path d="M20 6L9 17l-5-5"></path>
+                                  </svg>
+                                </span>
+                              </sc-if>
+                              <div style="display: flex; flex-direction: column; gap: 2px">
+                                <div
+                                  style="
+                                    display: flex;
+                                    flex-wrap: wrap;
+                                    align-items: center;
+                                    gap: 8px;
+                                  "
+                                >
+                                  <span style="font-size: 15px; font-weight: 600">{{h.title}}</span>
+                                  <sc-if value="{{h.student}}" hint-placeholder-val="{{ true }}"
+                                    ><span class="chip-student">Student report</span></sc-if
+                                  >
+                                  <sc-if value="{{h.staff}}" hint-placeholder-val="{{ false }}"
+                                    ><span class="chip-staff">Staff confirmed</span></sc-if
+                                  >
+                                </div>
+                                <span style="font-size: 13px; color: #4a564f"
+                                  >{{h.when}} · {{h.meta}}</span
+                                >
+                                <sc-if value="{{h.hasNote}}" hint-placeholder-val="{{ false }}">
+                                  <span style="font-size: 14px; color: #17201b"
+                                    >Note: {{h.note}}</span
+                                  >
+                                </sc-if>
+                              </div>
+                            </li>
+                          </sc-for>
+                        </ol>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+
+                <sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}">
+                  <div
+                    style="
+                      border-top: 1px solid #e3e8e5;
+                      padding: 40px 20px;
+                      display: flex;
+                      flex-direction: column;
+                      align-items: center;
+                      gap: 4px;
+                      text-align: center;
+                    "
+                  >
+                    <span style="font-size: 16px; font-weight: 600"
+                      >No stations match these filters</span
+                    >
+                    <span style="font-size: 14px; color: #4a564f"
+                      >Try All buildings or All statuses.</span
+                    >
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </section>
+
+          <p style="margin: 0; font-size: 13px; color: #5b665f; max-width: 820px">
+            Repeated reports for the same station are grouped into one row. Marking a station
+            restocked logs a staff-confirmed entry with your name and the time; nothing is ever
+            deleted from history.
+          </p>
+        </main>
+
+        <sc-if value="{{confirmOpen}}" hint-placeholder-val="{{ false }}">
+          <div
+            style="
+              position: fixed;
+              inset: 0;
+              background: rgba(23, 32, 27, 0.5);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 16px;
+              z-index: 20;
+            "
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="cf-h"
+              style="
+                width: 100%;
+                max-width: 480px;
+                box-sizing: border-box;
+                background: #ffffff;
+                border-radius: 14px;
+                padding: 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+              "
+            >
+              <h2 id="cf-h" style="margin: 0; font-size: 21px; font-weight: 600">
+                Mark as restocked?
+              </h2>
+              <div style="display: flex; flex-direction: column; gap: 4px">
+                <span style="font-size: 16px; font-weight: 600">{{cLoc}}</span>
+                <span style="font-size: 14px; color: #4a564f"
+                  >Latest student report: {{cStatus}} · {{cCount}}</span
+                >
+              </div>
+              <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4a564f">
+                This logs a staff-confirmed restock with your name and the current time, and closes
+                the open student reports for this station.
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <label for="cf-note" style="font-size: 14px; font-weight: 600"
+                  >Note (optional)</label
+                >
+                <textarea
+                  id="cf-note"
+                  class="note"
+                  rows="3"
+                  value="{{note}}"
+                  onChange="{{onNote}}"
+                  placeholder="e.g., Refilled pads and tampons"
+                ></textarea>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px">
+                <button type="button" class="btn-s" onClick="{{cancel}}">Cancel</button>
+                <button type="button" class="btn-p" onClick="{{doRestock}}">Confirm restock</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+          <div
+            role="status"
+            style="
+              position: fixed;
+              left: 16px;
+              right: 16px;
+              bottom: 24px;
+              display: flex;
+              justify-content: center;
+              z-index: 30;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                max-width: 640px;
+                background: #17201b;
+                color: #ffffff;
+                border-radius: 10px;
+                padding: 8px 8px 8px 16px;
+                font-size: 14px;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+              "
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#9FD7AE"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                style="flex: none"
+              >
+                <path d="M20 6L9 17l-5-5"></path>
+              </svg>
+              <span>{{toast}}</span>
+              <button
+                type="button"
+                onClick="{{closeToast}}"
+                style="
+                  min-height: 40px;
+                  padding: 0 12px;
+                  border: 0;
+                  border-radius: 8px;
+                  background: transparent;
+                  color: #ffffff;
+                  font-family: inherit;
+                  font-size: 14px;
+                  font-weight: 600;
+                  text-decoration: underline;
+                  cursor: pointer;
+                "
+              >
+                Dismiss
+              </button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+      class Component extends DCLogic {
+        constructor(props) {
+          super(props);
+          this.state = { fb: 'all', fs: 'attention', open: '', confirm: '', note: '', added: [], toast: '' };
+        }
+        base() {
+          const A_ = 'Building A (placeholder)', B_ = 'Building B (placeholder)', C_ = 'Building C (placeholder)';
+          const S = [
+            { id: 'PLH-A-1-01', b: 'A', bn: A_, fl: 'Floor 1', lb: 'Restroom 1 (placeholder)', ty: 'Wall dispenser' },
+            { id: 'PLH-A-1-02', b: 'A', bn: A_, fl: 'Floor 1', lb: 'Restroom 2 (placeholder)', ty: 'Basket' },
+            { id: 'PLH-A-2-01', b: 'A', bn: A_, fl: 'Floor 2', lb: 'Restroom 1 (placeholder)', ty: 'Basket' },
+            { id: 'PLH-B-0-01', b: 'B', bn: B_, fl: 'Ground floor', lb: 'Restroom 1 (placeholder)', ty: 'Wall dispenser' },
+            { id: 'PLH-C-1-01', b: 'C', bn: C_, fl: 'Floor 1', lb: 'Restroom 1 (placeholder)', ty: 'Basket' },
+            { id: 'PLH-C-3-01', b: 'C', bn: C_, fl: 'Floor 3', lb: 'Restroom 1 (placeholder)', ty: 'Wall dispenser' },
+            { id: 'PLH-C-3-02', b: 'C', bn: C_, fl: 'Floor 3', lb: 'Restroom 2 (placeholder)', ty: 'Wall dispenser' },
+            { id: 'PLH-C-3-03', b: 'C', bn: C_, fl: 'Floor 3', lb: 'Restroom 3 (placeholder)', ty: 'Basket' }
+          ];
+          const R = [
+            ['PLH-A-1-01', '2026-09-29T10:12:00-04:00', 'EMPTY'],
+            ['PLH-A-1-01', '2026-10-09T11:02:00-04:00', 'LOW'],
+            ['PLH-A-1-01', '2026-10-12T09:40:00-04:00', 'EMPTY'],
+            ['PLH-A-1-01', '2026-10-13T14:10:00-04:00', 'EMPTY'],
+            ['PLH-A-1-02', '2026-10-11T13:20:00-04:00', 'LOW'],
+            ['PLH-A-2-01', '2026-10-06T10:00:00-04:00', 'EMPTY'],
+            ['PLH-A-2-01', '2026-10-10T12:30:00-04:00', 'STOCKED'],
+            ['PLH-B-0-01', '2026-10-13T08:15:00-04:00', 'LOW'],
+            ['PLH-B-0-01', '2026-10-14T10:45:00-04:00', 'LOW'],
+            ['PLH-C-1-01', '2026-10-03T15:05:00-04:00', 'EMPTY'],
+            ['PLH-C-3-01', '2026-10-11T09:00:00-04:00', 'LOW'],
+            ['PLH-C-3-02', '2026-10-14T15:58:00-04:00', 'EMPTY'],
+            ['PLH-C-3-03', '2026-10-08T16:20:00-04:00', 'LOW']
+          ];
+          const A = [
+            ['PLH-A-1-01', '2026-10-02T15:15:00-04:00', 'WRC Staff A', 'Refilled pads and tampons'],
+            ['PLH-A-1-02', '2026-09-30T11:00:00-04:00', 'WRC Staff B', ''],
+            ['PLH-A-2-01', '2026-10-08T09:05:00-04:00', 'WRC Staff B', 'Basket was empty; refilled'],
+            ['PLH-B-0-01', '2026-09-28T14:00:00-04:00', 'WRC Staff A', ''],
+            ['PLH-C-1-01', '2026-09-25T10:30:00-04:00', 'WRC Staff A', ''],
+            ['PLH-C-3-01', '2026-10-12T13:40:00-04:00', 'WRC Staff B', ''],
+            ['PLH-C-3-02', '2026-10-05T10:10:00-04:00', 'WRC Staff A', ''],
+            ['PLH-C-3-03', '2026-10-10T10:20:00-04:00', 'WRC Staff B', '']
+          ];
+          return { S: S, R: R, A: A };
+        }
+        renderVals() {
+          const st = this.state;
+          const self = this;
+          const data = this.base();
+          const NOW = Date.parse('2026-10-14T16:30:00-04:00');
+          const WEEK = 7 * 864e5;
+          const fmt = function (t) { return new Date(t).toLocaleString('en-US', { timeZone: 'America/Detroit', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
+          const day = function (t) { return new Date(t).toLocaleDateString('en-US', { timeZone: 'America/Detroit', month: 'short', day: 'numeric' }); };
+          const SL = { EMPTY: 'Empty', LOW: 'Running low', STOCKED: 'Stocked', NONE: 'No open reports' };
+          const SC = { EMPTY: 'st-empty', LOW: 'st-low', STOCKED: 'st-ok', NONE: 'st-none' };
+          const acts = data.A.map(function (a) { return { sid: a[0], t: Date.parse(a[1]), by: a[2], note: a[3] }; }).concat(st.added);
+
+          const all = data.S.map(function (s) {
+            const my = acts.filter(function (a) { return a.sid === s.id; }).sort(function (x, y) { return y.t - x.t; });
+            const last = my[0] || null;
+            const reps = data.R.filter(function (r) { return r[0] === s.id; })
+              .map(function (r) { return { t: Date.parse(r[1]), v: r[2] }; })
+              .sort(function (x, y) { return y.t - x.t; });
+            const open = reps.filter(function (r) { return !last || r.t > last.t; });
+            const lat = open[0] || null;
+            const status = lat ? lat.v : 'NONE';
+            const needs = status === 'EMPTY' || status === 'LOW';
+            const hist = reps.map(function (r) {
+              return { t: r.t, student: true, staff: false, title: 'Student reported ' + SL[r.v], when: fmt(r.t), meta: 'Reported condition, not verified', note: '', hasNote: false };
+            }).concat(my.map(function (a) {
+              return { t: a.t, student: false, staff: true, title: 'Restocked', when: fmt(a.t), meta: 'Confirmed by ' + a.by, note: a.note, hasNote: !!a.note };
+            })).sort(function (x, y) { return y.t - x.t; });
+            const where = s.bn + ', ' + s.fl + ', ' + s.lb;
+            return {
+              id: s.id, b: s.b, building: s.bn, floor: s.fl, station: s.lb, type: s.ty, status: status,
+              statusLabel: SL[status], statusCls: SC[status], hasStatus: status !== 'NONE',
+              count: open.length,
+              countText: open.length ? open.length + (open.length === 1 ? ' report' : ' reports') : '—',
+              rangeText: open.length > 1 ? day(open[open.length - 1].t) + ' → ' + day(open[0].t) : (open.length === 1 ? day(open[0].t) : ''),
+              latestText: lat ? fmt(lat.t) : '—',
+              hasRestock: !!last, noRestock: !last,
+              restockText: last ? fmt(last.t) : '',
+              restockBy: last ? last.by : '',
+              needs: needs,
+              older: needs && (NOW - lat.t > WEEK),
+              rank: status === 'EMPTY' ? 0 : status === 'LOW' ? 1 : status === 'STOCKED' ? 2 : 3,
+              latT: lat ? lat.t : 0,
+              isOpen: st.open === s.id,
+              ariaExp: st.open === s.id ? 'true' : 'false',
+              toggle: function () { self.setState({ open: self.state.open === s.id ? '' : s.id }); },
+              mark: function () { self.setState({ confirm: s.id, note: '' }); },
+              hist: hist,
+              histLabel: 'History for ' + where,
+              markLabel: 'Mark ' + where + ' restocked',
+              loc: s.bn + ' · ' + s.fl + ' · ' + s.lb
+            };
+          });
+
+          const vis = all.filter(function (r) { return st.fb === 'all' || r.b === st.fb; })
+            .filter(function (r) {
+              if (st.fs === 'all') return true;
+              if (st.fs === 'attention') return r.needs;
+              return r.status === st.fs;
+            })
+            .sort(function (x, y) { return (x.rank - y.rank) || (y.latT - x.latT); });
+
+          const restockedSet = {};
+          acts.forEach(function (a) { if (a.t >= NOW - WEEK) restockedSet[a.sid] = true; });
+          const c = all.find(function (r) { return r.id === st.confirm; }) || null;
+
+          return {
+            asOf: fmt(NOW),
+            needsN: all.filter(function (r) { return r.needs; }).length,
+            emptyN: all.filter(function (r) { return r.status === 'EMPTY'; }).length,
+            lowN: all.filter(function (r) { return r.status === 'LOW'; }).length,
+            restocked7: Object.keys(restockedSet).length,
+            fb: st.fb, fs: st.fs,
+            onFb: function (e) { self.setState({ fb: e.target.value }); },
+            onFs: function (e) { self.setState({ fs: e.target.value }); },
+            shownText: 'Showing ' + vis.length + ' of ' + all.length + ' stations',
+            rows: vis,
+            noRows: vis.length === 0,
+            confirmOpen: !!c,
+            cLoc: c ? c.loc : '',
+            cStatus: c ? c.statusLabel : '',
+            cCount: c ? c.countText : '',
+            note: st.note,
+            onNote: function (e) { self.setState({ note: e.target.value }); },
+            cancel: function () { self.setState({ confirm: '', note: '' }); },
+            doRestock: function () {
+              if (!c) return;
+              const added = self.state.added.concat([{ sid: c.id, t: Date.now(), by: 'You (signed-in staff)', note: self.state.note.trim() }]);
+              self.setState({ added: added, confirm: '', note: '', toast: 'Marked restocked: ' + c.loc + '. Logged in history.' });
+            },
+            hasToast: !!st.toast,
+            toast: st.toast,
+            closeToast: function () { self.setState({ toast: '' }); }
+          };
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Weekly summary email</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: #2c6b36;
+          }
+          a:hover {
+            color: #22562b;
+          }
+          .tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+          }
+          .tbl th {
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            color: #3f4a44;
+            background: #eef1ef;
+            padding: 8px 10px;
+          }
+          .tbl td {
+            padding: 10px;
+            border-top: 1px solid #e3e8e5;
+            vertical-align: top;
+          }
+          .badge {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+          }
+          .st-empty {
+            background: #fdece8;
+            color: #a1260d;
+          }
+          .st-low {
+            background: #fff1d1;
+            color: #7a4b00;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          width: 720px;
+          height: 1180px;
+          box-sizing: border-box;
+          overflow-y: auto;
+          background: #e9edea;
+          padding: 28px;
+          font-family: 'Poppins', system-ui, sans-serif;
+          color: #17201b;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        "
+      >
+        <div
+          style="
+            background: #ffffff;
+            border: 1px solid #d5dbd7;
+            border-radius: 10px;
+            padding: 16px 20px;
+            display: grid;
+            grid-template-columns: 70px minmax(0, 1fr);
+            row-gap: 6px;
+            column-gap: 12px;
+            font-size: 14px;
+          "
+        >
+          <span style="color: #5b665f">From</span
+          ><span>Changing the Cycle Reports &lt;[sending address set up with EMU IT]&gt;</span>
+          <span style="color: #5b665f">To</span><span>[WRC designated email]</span>
+          <span style="color: #5b665f">Subject</span
+          ><span style="font-weight: 600"
+            >Changing the Cycle: 4 stations need attention (Oct 7 – Oct 14)</span
+          >
+          <span style="color: #5b665f">Sent</span
+          ><span>Preview, generated Wed, Oct 14, 2026, 4:30 PM</span>
+        </div>
+
+        <div
+          style="
+            background: #ffffff;
+            border: 1px solid #d5dbd7;
+            border-radius: 10px;
+            padding: 28px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+          "
+        >
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span
+              style="
+                font-size: 13px;
+                font-weight: 600;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                color: #2c6b36;
+              "
+              >Changing the Cycle · Weekly station summary</span
+            >
+            <h1 style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.25">
+              4 stations need attention
+            </h1>
+            <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3f4a44">
+              These are conditions students reported between Oct 7 and Oct 14, 2026 that have not
+              been marked restocked. They are reported conditions, not guaranteed current stock — a
+              station may have changed since its last report.
+            </p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <span class="badge st-empty">2 reported empty</span>
+            <span class="badge st-low">2 reported running low</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 600">Building A (placeholder)</h2>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Floor</th>
+                  <th>Station</th>
+                  <th>Latest reported status</th>
+                  <th>Latest report</th>
+                  <th>Reports</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Floor 1</td>
+                  <td>
+                    Restroom 1 (placeholder)<br /><span style="color: #5b665f; font-size: 13px"
+                      >Wall dispenser</span
+                    >
+                  </td>
+                  <td><span class="badge st-empty">Empty</span></td>
+                  <td>Oct 13, 2:10 PM</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td>Floor 1</td>
+                  <td>
+                    Restroom 2 (placeholder)<br /><span style="color: #5b665f; font-size: 13px"
+                      >Basket</span
+                    >
+                  </td>
+                  <td><span class="badge st-low">Running low</span></td>
+                  <td>Oct 11, 1:20 PM</td>
+                  <td>1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 600">Building B (placeholder)</h2>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Floor</th>
+                  <th>Station</th>
+                  <th>Latest reported status</th>
+                  <th>Latest report</th>
+                  <th>Reports</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Ground floor</td>
+                  <td>
+                    Restroom 1 (placeholder)<br /><span style="color: #5b665f; font-size: 13px"
+                      >Wall dispenser</span
+                    >
+                  </td>
+                  <td><span class="badge st-low">Running low</span></td>
+                  <td>Oct 14, 10:45 AM</td>
+                  <td>2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 600">Building C (placeholder)</h2>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Floor</th>
+                  <th>Station</th>
+                  <th>Latest reported status</th>
+                  <th>Latest report</th>
+                  <th>Reports</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Floor 3</td>
+                  <td>
+                    Restroom 2 (placeholder)<br /><span style="color: #5b665f; font-size: 13px"
+                      >Wall dispenser</span
+                    >
+                  </td>
+                  <td><span class="badge st-empty">Empty</span></td>
+                  <td>Oct 14, 3:58 PM</td>
+                  <td>1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <a
+            href="#"
+            style="
+              align-self: flex-start;
+              display: inline-flex;
+              align-items: center;
+              min-height: 46px;
+              padding: 0 20px;
+              border-radius: 8px;
+              background: #2c6b36;
+              color: #ffffff;
+              font-size: 15px;
+              font-weight: 600;
+              text-decoration: none;
+            "
+            >Open the staff dashboard</a
+          >
+
+          <div
+            style="
+              border-top: 1px solid #e3e8e5;
+              padding-top: 16px;
+              display: flex;
+              flex-direction: column;
+              gap: 6px;
+              font-size: 13px;
+              line-height: 1.5;
+              color: #4a564f;
+            "
+          >
+            <span
+              >Also on the dashboard: 1 older unresolved report (last reported more than 7 days
+              ago).</span
+            >
+            <span
+              >Stations already marked restocked by staff are left out. Each station appears once,
+              with its most recent report.</span
+            >
+            <span>Sent automatically every week by the Changing the Cycle reporting tool.</span>
+          </div>
+        </div>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":720,"height":1180}}'>
+      class Component extends DCLogic {
+        renderVals() {
+          return {};
+        }
+      }
+    </script>
+  </body>
+</html>
