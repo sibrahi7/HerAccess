@@ -1,5 +1,16 @@
 # CTC Stock Reporting — Decisions Log (Project copy)
 
+## Staff dashboard demo — December 23, 2026
+
+Salma's current instruction is to build the WRC-side directory first, connect the database later, and set up access and notifications after showing it to WRC. This supersedes any earlier sequencing that required live setup before reviewing the screens.
+
+- Step 3 replaces the `/staff` shell with a clearly labelled interactive demo. It uses the same 59 individually described supply points as the student directory, including baskets. Eight stations have fictional sample activity; the other 51 show **No report data**, not a claim that products are available.
+- Include building and status filters, summary counts, exact Detroit timestamps, station history, and a recent activity feed labelled **Student report** or **Staff confirmed**. Pending room descriptions remain visible for clarification and are not converted into invented stations.
+- Keep **Mark restocked** and **Mark issue resolved** as separate actions. Both require a confirmation naming the location and accept an optional staff note of up to 500 characters. Restocking resets the sample stock warning and report count without clearing an issue; issue resolution leaves stock and the last restock intact. Both append a demo actor and current timestamp to history; no backdating.
+- All demo changes stay in React memory and reset on refresh. Student report previews are not connected to the staff sample activity. No database, authentication, email, scheduled jobs, persistent browser storage, or WRC messages are configured in this step. Demo access is not a secure staff sign-in.
+- `src/staff/demoDashboard.ts` is a demonstration adapter with precomputed sample snapshots. It is not the production stock-status algorithm. Before launch, replace it with authenticated database requests; enforce status calculations, append-only history, approved staff access, and role rules in the database.
+- Keep the staff route lazy-loaded. Add tests for actual filter and dialog interactions, separate stock/issue transitions, history preservation, empty/error states, escaped notes, Detroit time, and the absence of network/storage writes.
+
 ## Location directory update — December 23, 2026
 
 - The eight supplied Changing the Cycle screenshots provide 39 building headings, including combined headings such as Phelps/Sellers. They yield 59 individually described supply points in `src/student/locations.ts`, including wall dispensers and baskets. These are published placement descriptions, not live stock measurements or a physical inventory audit.
