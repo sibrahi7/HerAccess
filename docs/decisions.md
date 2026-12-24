@@ -1,5 +1,30 @@
 # CTC Stock Reporting — Decisions Log (Project copy)
 
+## Location directory update — December 23, 2026
+
+- The eight supplied Changing the Cycle screenshots provide 39 building headings, including combined headings such as Phelps/Sellers. They yield 59 individually described supply points in `src/student/locations.ts`, including wall dispensers and baskets. These are published placement descriptions, not live stock measurements or a physical inventory audit.
+- Demo buildings are removed from the dropdown. The single selector groups the supplied locations by building. Entries describing several unlabelled rooms or floors are disabled and documented for clarification; they must not receive a guessed per-dispenser QR target.
+- Fourteen grouped/ambiguous descriptions remain pending. A pending description can refer to several physical supply points, so 59 plus 14 is not a campus-wide dispenser count. Fixtures described as coming soon stay out of active choices.
+- Preserve Main floor, Ground floor, and explicitly numbered floors as written. Never infer a floor from Room 108 or Room 132. Missing floor fields remain null.
+- Each selectable point has an explicit stable identifier, used by `/?location=...`. Changing the dropdown updates that location link; opening a link preselects the matching point. Reject unknown identifiers and conflicting location parameters.
+- The map link and its export were inaccessible in this session. All coordinates remain null; the map viewport center is not a station position. Import a WRC-provided KML/KMZ or coordinate table before implementing nearest-location calculations in the database.
+- A published app URL is required before generating printable QR codes. The current package provides relative QR-link targets and local testing; it does not publish the site or create production QR labels.
+- Reporting still uses the explicitly labelled unsent preview until the Supabase requests are implemented. Real names in the dropdown do not imply that reports are saved or emailed.
+- Add jsdom only as a development dependency for real DOM interaction tests. `npm test` now fails when no test files are present, avoiding the previous misleading empty test run.
+
+## User updates — December 22, 2026
+
+These updates from Salma supersede conflicting wording in the historical sections below. The linked external document has not been updated by this change.
+
+- Student choices: **Empty**, **Running low**, and **Needs attention**. Remove the old **Stocked** choice.
+- **Needs attention** opens an optional problem note. No note is collected for Empty or Running low. Keep personal information out of notes.
+- Each dispenser gets a unique location identifier in its QR link. Website visitors use the same location dropdown. Verify real locations with WRC before printing labels; use obvious placeholders until then.
+- Staff have separate **Mark restocked** and **Mark issue resolved** actions. A restock clears stock warnings only; resolving a mechanical problem leaves stock warnings intact. Both record the actor and time and preserve history. Revise the database/API contract for the additional action before backend work begins.
+- Do not recommend a station with an unresolved mechanical problem as an available alternative.
+- Send the WRC summary **Monday at 9:00 a.m. America/Detroit**, including daylight-saving changes. The recipient inbox still needs confirmation. This is an application email job, not a ChatGPT reminder.
+- The uploaded four-page **Changing the Cycle Reporting** PDF is the visual reference. Its old Stocked choice, EMU sign-in wording, and example email dates are superseded by the current requirements.
+- Step 1 is a clearly labelled local student-screen preview with self-hosted Poppins. It sends no reports or emails, stores no student/device identifiers, and does not calculate live stock or nearest-location results in the browser. Backend, staff access/actions, live recommendations, weekly mail, and backup remain subsequent steps.
+
 Last synced: Nov 1, 2026. This is a copy of the live decisions doc: https://claude.ai/artifact/W7CX9MSjbethgQopANmui8 — the live doc is the source of truth. Claude refreshes this copy each time a section locks.
 
 ## Instructions for any Claude chat in this Project
