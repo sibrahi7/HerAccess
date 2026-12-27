@@ -22,8 +22,21 @@ export type StaffStation = Readonly<{
   openIssue: OpenIssue | null;
   history: readonly StaffActivity[];
 }>;
-// A live service must return database-computed statuses in this shape.
-export type StaffOverview = Readonly<{ stations: readonly StaffStation[]; asOf: string }>;
+export type StaffUser = Readonly<{ id: string; email: string; role: 'admin' | 'staff' }>;
+export type StaffSummary = Readonly<{
+  attention: number;
+  empty: number;
+  low: number;
+  issues: number;
+  restocked: number;
+}>;
+// A live service returns database-computed statuses and summary counts.
+export type StaffOverview = Readonly<{
+  stations: readonly StaffStation[];
+  asOf: string;
+  currentUser?: StaffUser;
+  summary?: StaffSummary;
+}>;
 export type StaffActionInput = Readonly<{
   locationId: string;
   kind: StaffActionKind;

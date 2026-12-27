@@ -8,3 +8,4 @@ coverage
 .wrangler
 *.local
 .DS_Store
+supabase/.temp/

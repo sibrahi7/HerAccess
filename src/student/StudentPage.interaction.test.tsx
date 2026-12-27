@@ -3,6 +3,23 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { StudentPage } from './StudentPage';
+import { REPORT_LOCATIONS } from './locations';
+import type { PublicApi } from './publicApi';
+const api = vi.hoisted(() => ({
+  statuses: vi.fn<PublicApi['statuses']>(),
+  submit: vi.fn<PublicApi['submit']>(),
+}));
+vi.mock('./publicApi', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./publicApi')>()),
+  publicApi: () => api,
+}));
+const statuses = REPORT_LOCATIONS.map((location) => ({
+  ...location,
+  stockStatus: 'UNKNOWN' as const,
+  lastRestockedAt: null,
+  hasOpenIssue: false,
+  nearestLocation: null,
+}));
 
 let container: HTMLDivElement;
 let root: Root;
@@ -59,6 +76,17 @@ async function submit() {
 
 beforeEach(() => {
   environment.IS_REACT_ACT_ENVIRONMENT = true;
+  vi.stubEnv('VITE_APP_MODE', 'database');
+  vi.stubEnv('VITE_SUPABASE_URL', 'https://example.supabase.co');
+  vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_test');
+  vi.clearAllMocks();
+  api.statuses.mockResolvedValue(statuses);
+  api.submit.mockImplementation((report) => {
+    const location = statuses.find((item) => item.id === report.locationId);
+    if (!location) throw new Error('Missing test location');
+    return Promise.resolve({ ...location, stockStatus: 'EMPTY' });
+  });
+  window.localStorage.clear();
   vi.stubGlobal('requestAnimationFrame', () => 0);
   container = document.createElement('div');
   document.body.append(container);
@@ -73,6 +101,7 @@ afterEach(async () => {
   container.remove();
   window.history.replaceState({}, '', '/');
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
   delete environment.IS_REACT_ACT_ENVIRONMENT;
 });
 
@@ -109,27 +138,26 @@ describe('real location dropdown and QR interaction', () => {
     expect(container.textContent).toContain('This QR location is not recognized.');
   });
 
-  it('keeps grouped, unconfirmed room descriptions disabled', async () => {
+  it('shows only individually reportable database locations', async () => {
     await mount();
     const options = Array.from(element('#student-location', 'select').options);
-    const booneOptions = options.filter((option) => option.text.includes('Boone Hall'));
-    expect(booneOptions.length).toBeGreaterThan(0);
-    expect(booneOptions.every((option) => option.disabled)).toBe(true);
-    expect(
-      options.some((option) => option.text.includes('Village Commons') && option.disabled),
-    ).toBe(true);
+    expect(options.some((option) => option.text.includes('Boone Hall'))).toBe(false);
+    expect(options.some((option) => option.text.includes('room details needed'))).toBe(false);
   });
 
-  it('shows the problem-note field and retains the typed note in the report preview', async () => {
+  it('sends the problem note to the database request and confirms the saved report', async () => {
     await mount();
     await selectLocation('ctc-downing-f1-gn');
     await chooseReport('ISSUE');
     await enterNote('The handle is stuck.');
     await submit();
-    expect(container.textContent).toContain('Your report preview');
+    expect(container.textContent).toContain('Your report was saved');
     expect(container.textContent).toContain('Downing Hall');
-    expect(container.textContent).toContain('The handle is stuck.');
-    expect(container.textContent).toContain('WRC has not received a request.');
+    expect(api.submit).toHaveBeenCalledWith(
+      expect.objectContaining({ note: 'The handle is stuck.', kind: 'ISSUE' }),
+      '',
+    );
+    expect(container.textContent).not.toContain('Preview report');
   });
 
   it('clears a technical note when switching to a stock report', async () => {

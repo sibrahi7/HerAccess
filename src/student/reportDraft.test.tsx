@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { StudentPage, StudentReportForm } from './StudentPage';
 import {
@@ -14,6 +14,7 @@ import {
 
 const emptyDraft = draftForLocation('ctc-downing-f1-gn');
 const noAction = () => undefined;
+afterEach(() => vi.unstubAllEnvs());
 
 function renderForm(draft: ReportDraft, errors: ReportErrors = {}) {
   return renderToStaticMarkup(
@@ -149,19 +150,23 @@ describe('student form presentation', () => {
     expect(html).toContain('id="student-kind-error" role="alert"');
     expect(html).toContain('aria-invalid="true"');
   });
-  it('clearly states that this first step does not send reports', () => {
-    const html = renderToStaticMarkup(<StudentPage initialSearch="" />);
-    expect(html).toContain('No reports are sent to WRC yet.');
-    expect(html).toContain('Preview report');
-    expect(html).toContain('Downing Hall');
-    expect(html).not.toContain('Building A (placeholder)');
+  it('shows setup failure instead of a preview when the database is missing', () => {
+    vi.stubEnv('VITE_SUPABASE_URL', '');
+    vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', '');
+    const html = renderToStaticMarkup(<StudentPage />);
+    expect(html).toContain('Reporting connection needs setup');
+    expect(html).not.toContain('Preview report');
   });
-  it('shows that a recognized QR code selected the location', () => {
+  it('does not revive sample reporting when the old demo setting is present', () => {
+    vi.stubEnv('VITE_APP_MODE', 'demo');
+    expect(renderToStaticMarkup(<StudentPage />)).toContain('Sample mode is no longer available');
+  });
+  it('waits for the database instead of rendering a static directory during loading', () => {
+    vi.stubEnv('VITE_APP_MODE', 'database');
+    vi.stubEnv('VITE_SUPABASE_URL', 'https://example.supabase.co');
+    vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_test');
     const html = renderToStaticMarkup(<StudentPage initialSearch="?location=ctc-downing-f1-gn" />);
-    expect(html).toContain('Location selected from the QR code.');
-  });
-  it('explains an unrecognized QR code instead of assigning a wrong dispenser', () => {
-    const html = renderToStaticMarkup(<StudentPage initialSearch="?location=unknown" />);
-    expect(html).toContain('This QR location is not recognized.');
+    expect(html).toContain('Loading locations');
+    expect(html).not.toContain('<option');
   });
 });

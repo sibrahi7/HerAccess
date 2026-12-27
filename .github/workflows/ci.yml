@@ -26,5 +26,7 @@ jobs:
         run: npm run format:check
       - name: Unit tests
         run: npm test
+      - name: Installer tests
+        run: npm run test:installer
       - name: Build
         run: npm run build

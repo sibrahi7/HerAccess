@@ -5,6 +5,67 @@
   font-display: swap;
   src: url('./fonts/Poppins-Regular.ttf') format('truetype');
 }
+.student-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.student-status-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  background: white;
+  margin: 18px 0;
+}
+.student-stock-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 6px 8px 0;
+}
+.student-stock-badge--empty {
+  color: var(--red-text);
+  background: var(--red-bg);
+}
+.student-stock-badge--low {
+  color: var(--amber-text);
+  background: var(--amber-bg);
+}
+.student-stock-badge--available {
+  color: var(--green-text);
+  background: var(--green-bg);
+}
+.student-stock-badge--unknown {
+  color: var(--text-secondary);
+  background: #eef2ef;
+}
+.student-stock-badge--issue {
+  color: var(--staff-chip-bg);
+  background: #eaf1fb;
+}
+.student-nearest {
+  border-top: 1px solid var(--card-border);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.student-nearest h2 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+.student-nearest p {
+  margin: 0;
+}
+.student-nearest a {
+  color: var(--green);
+}
+.student-primary-button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
 
 @font-face {
   font-family: Poppins;

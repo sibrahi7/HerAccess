@@ -2,7 +2,30 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import StaffPage from './StaffPage';
+import StaffDashboard from './StaffDashboard';
+import type { DatabaseOverview } from '../shared/rpcContracts';
+import type { StaffApi } from './staffApi';
+import {
+  createDemoOverview,
+  applyDemoAction,
+  recentActivity,
+  summarizeOverview,
+} from './demoDashboard';
+let server: DatabaseOverview;
+let actionId = 0;
+const api = {
+  overview: vi.fn<StaffApi['overview']>(),
+  activity: vi.fn<StaffApi['activity']>(),
+  logAction: vi.fn<StaffApi['logAction']>(),
+  manage: vi.fn<StaffApi['manage']>(),
+};
+function fixture(base = createDemoOverview(REFERENCE)): DatabaseOverview {
+  return {
+    ...base,
+    currentUser: { id: 'test-staff', email: 'staff@example.invalid', role: 'staff' },
+    summary: summarizeOverview(base),
+  };
+}
 
 const REFERENCE = '2026-12-23T15:00:00.000Z';
 const BRIGGS = 'ctc-briggs-main-womens';
@@ -21,10 +44,19 @@ function element<K extends keyof HTMLElementTagNameMap>(
   return found;
 }
 
-async function mount(initialNow = REFERENCE) {
+async function mount() {
   await act(async () => {
     await Promise.resolve();
-    root.render(<StaffPage initialNow={initialNow} />);
+    root.render(
+      <StaffDashboard
+        connection={{
+          initial: server,
+          activity: recentActivity(server),
+          api,
+          onSignOut: async () => {},
+        }}
+      />,
+    );
   });
 }
 
@@ -97,6 +129,20 @@ afterAll(() => {
 
 beforeEach(() => {
   environment.IS_REACT_ACT_ENVIRONMENT = true;
+  vi.clearAllMocks();
+  server = fixture();
+  actionId = 0;
+  api.overview.mockImplementation(() => Promise.resolve(server));
+  api.activity.mockImplementation(() => Promise.resolve(recentActivity(server)));
+  api.logAction.mockImplementation((input) => {
+    const result = applyDemoAction(server, input, {
+      at: new Date().toISOString(),
+      id: `test-${String(++actionId)}`,
+    });
+    if (!result.ok) return Promise.reject(new Error(result.error));
+    server = fixture(result.overview);
+    return Promise.resolve(server);
+  });
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date(REFERENCE));
   vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
@@ -120,13 +166,13 @@ afterEach(async () => {
   delete environment.IS_REACT_ACT_ENVIRONMENT;
 });
 
-describe('WRC staff directory demo', () => {
-  it('clearly identifies sample data and the deferred student/database connection', async () => {
+describe('database-connected WRC directory', () => {
+  it('shows a database connection and never advertises simulated reports', async () => {
     await mount();
-    const banner = element('.staff-demo-banner', 'aside').textContent;
-    expect(banner).toContain('Demo only');
-    expect(banner).toContain('No database, sign-in, or WRC notifications are connected.');
-    expect(banner).toContain('Student report previews do not appear here yet.');
+    const banner = element('.staff-connection-banner', 'aside').textContent;
+    expect(banner).toContain('Connected to the reporting database.');
+    expect(banner).toContain('Email alerts are off.');
+    expect(banner).not.toContain('Demo only');
     expect(element('.staff-result-count', 'p').textContent).toContain('Showing 5 of 59');
     expect(container.querySelector('input[type="email"]')).toBeNull();
   });
@@ -156,12 +202,12 @@ describe('WRC staff directory demo', () => {
     ).toBe(true);
   });
 
-  it('shows a useful empty state for a building awaiting individual room details', async () => {
+  it('shows a useful empty state when a database building has no matching reports', async () => {
     await mount();
-    await select('#staff-building', 'boone');
-    await select('#staff-status', 'all');
+    await select('#staff-building', 'childrens-institute');
+    await select('#staff-status', 'EMPTY');
     expect(container.textContent).toContain('No stations match these filters');
-    expect(container.textContent).toContain('No sample activity for this building.');
+    expect(container.textContent).toContain('No activity for this building yet.');
     await click('.staff-empty button');
     expect(container.querySelectorAll('tr[data-station]')).toHaveLength(59);
   });
@@ -210,7 +256,7 @@ describe('WRC staff directory demo', () => {
     expect(row().textContent).toContain('Products available');
     expect(row().textContent).toContain('Technical issue open');
     expect(row().querySelector('.staff-count')?.textContent).toBe('0');
-    expect(element('.staff-success', 'p').textContent).toContain('Nothing was saved or sent.');
+    expect(element('.staff-success', 'p').textContent).toContain('Restock saved for');
     const newest = container.querySelector('.staff-activity-feed li');
     expect(newest?.textContent).toContain('Staff confirmed');
     expect(newest?.textContent).toContain('Refilled the basket.');
@@ -265,35 +311,53 @@ describe('WRC staff directory demo', () => {
     await mount();
     const before = row().textContent;
     await openRestock();
-    vi.setSystemTime(new Date('2026-12-23T14:59:00Z'));
+    api.logAction.mockRejectedValueOnce(new Error('The update could not be saved.'));
     await confirm();
     expect(element('#staff-action-error', 'p').textContent).toContain(
-      'backdating is not available',
+      'The update could not be saved.',
     );
     expect(element('dialog', 'dialog').open).toBe(true);
     expect(row().textContent).toBe(before);
   });
 
-  it('offers a retry if the demo cannot initialize', async () => {
-    await mount('invalid');
-    expect(container.textContent).toContain('The demo dashboard couldn’t load');
-    await click('.staff-empty button');
-    expect(container.querySelectorAll('tr[data-station]')).toHaveLength(5);
+  it('loads new database buildings without requiring a bundled catalog update', async () => {
+    const station = server.stations[0];
+    if (!station) throw new Error('Missing station fixture');
+    server = {
+      ...server,
+      stations: [
+        {
+          ...station,
+          location: {
+            ...station.location,
+            buildingId: 'test-building',
+            buildingName: 'Test Building',
+          },
+        },
+      ],
+    };
+    await mount();
+    expect(element('#staff-building', 'select').textContent).toContain('Test Building');
+    await select('#staff-building', 'test-building');
+    expect(container.querySelectorAll('tr[data-station]')).toHaveLength(1);
   });
 
-  it('makes no network or persistent-storage writes when confirming a demo action', async () => {
+  it('saves actions only through the authenticated API adapter', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
     const storageSpy = vi.spyOn(Storage.prototype, 'setItem');
     const requestSpy = vi.spyOn(XMLHttpRequest.prototype, 'open');
     await mount();
     await openRestock();
     await confirm();
+    expect(api.logAction).toHaveBeenCalledWith(
+      expect.objectContaining({ locationId: BRIGGS, kind: 'RESTOCK' }),
+    );
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(storageSpy).not.toHaveBeenCalled();
     expect(requestSpy).not.toHaveBeenCalled();
   });
 
-  it('resets the sample updates when the page is opened again', async () => {
+  it('restores saved database status when the dashboard is opened again', async () => {
     await mount();
     await openRestock();
     await confirm();
@@ -304,6 +368,6 @@ describe('WRC staff directory demo', () => {
     });
     root = createRoot(container);
     await mount();
-    expect(row().textContent).toContain('Reported empty');
+    expect(row().textContent).toContain('Products available');
   });
 });
