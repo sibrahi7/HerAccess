@@ -396,7 +396,7 @@ export default function StaffDashboard({
       <main id="staff-main" className="staff-main" tabIndex={-1}>
         <aside className="staff-connection-banner" aria-label="Dashboard information">
           <strong>Connected to the reporting database.</strong> Reports and staff actions are saved.
-          Email alerts are off. Use “Refresh updates” to load the latest reports.
+          Use “Refresh updates” to load the latest reports.
         </aside>
         <>
           <div className="staff-section-heading">

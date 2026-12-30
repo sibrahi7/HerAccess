@@ -158,7 +158,7 @@ function SignIn({
             )}
           </form>
           <p className="staff-small staff-muted">
-            Sign-in codes are for access only. WRC report notification emails are not enabled.
+            Sign-in codes are for access only. Weekly report summaries are managed separately.
           </p>
         </section>
       </main>

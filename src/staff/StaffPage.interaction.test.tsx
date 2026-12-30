@@ -171,7 +171,7 @@ describe('database-connected WRC directory', () => {
     await mount();
     const banner = element('.staff-connection-banner', 'aside').textContent;
     expect(banner).toContain('Connected to the reporting database.');
-    expect(banner).toContain('Email alerts are off.');
+    expect(banner).toContain('Use “Refresh updates” to load the latest reports.');
     expect(banner).not.toContain('Demo only');
     expect(element('.staff-result-count', 'p').textContent).toContain('Showing 5 of 59');
     expect(container.querySelector('input[type="email"]')).toBeNull();

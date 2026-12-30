@@ -6,7 +6,9 @@ A browser website for EMU Changing the Cycle. Students anonymously report a disp
 - `/staff`: approved email plus six-digit sign-in code; saved station directory, history and staff/admin controls.
 - React + Vite + strict TypeScript; Supabase PostgreSQL, PostGIS and Auth.
 - Both routes require the configured database. Missing settings show an error; no sample dashboard or unsent preview is served.
-- WRC refill alerts, weekly emails and backup jobs remain off pending the agreed setup.
+- The weekly-summary email job is implemented separately from sign-in emails;
+  configure and verify it using [the weekly email setup guide](docs/weekly-email-setup.md).
+  Backup/export jobs and the production handoff remain separate work.
 
 ## Run
 
@@ -42,3 +44,6 @@ npm run check:connection
 The read-only connection check loads the actual station directory and verifies that anonymous requests cannot read the staff overview. It does not create reports or request sign-in emails.
 
 See [WRC access and acceptance checks](docs/wrc-admin-setup.md) and [the decisions log](docs/decisions.md). SQL tests are in `supabase/tests/foundation.sql`. Database statuses and staff permissions are enforced in database functions, with raw tables denied to browsers.
+
+Current verification and handoff: [access checks](docs/access-verification.md),
+[weekly summaries](docs/weekly-email-setup.md), and [next-session work](docs/next-session.md).
