@@ -3,3 +3,6 @@ node_modules
 package-lock.json
 docs/decisions.md
 docs/mockups
+
+.vscode/
+.github/modernize/.runtime/

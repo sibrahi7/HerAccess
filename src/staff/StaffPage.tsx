@@ -1,11 +1,14 @@
-// Owner: Ify (decisions log section 8). Staff dashboard, shown at "/staff".
+import { appConfig } from '../shared/projectConfig';
+import WrcStaffAccess from './WrcStaffAccess';
+
 export default function StaffPage() {
-  return (
-    <main className="shell">
-      <h1>WRC staff dashboard</h1>
-      <p className="shell-note">
-        Staff page shell. Sign-in and dashboard come after the foundation.
-      </p>
-    </main>
-  );
+  const config = appConfig();
+  if (config.mode === 'error')
+    return (
+      <main className="shell">
+        <h1>Staff connection needs setup</h1>
+        <p role="alert">{config.message}</p>
+      </main>
+    );
+  return <WrcStaffAccess config={config.project} />;
 }

@@ -1,9 +1,20 @@
-// Owner: Salma (decisions log section 8). Student report page, shown at "/".
-export function StudentPage() {
-  return (
-    <main className="shell">
-      <h1>Report a dispenser</h1>
-      <p className="shell-note">Student page shell. Built in Phase 4a and after.</p>
-    </main>
-  );
+import { appConfig } from '../shared/projectConfig';
+import ConnectedStudentPage from './ConnectedStudentPage';
+import { StudentHeader } from './StudentReportForm';
+export { StudentReportForm } from './StudentReportForm';
+import './StudentPage.css';
+
+export function StudentPage(props: Readonly<{ initialSearch?: string }> = {}) {
+  const config = appConfig();
+  if (config.mode === 'error')
+    return (
+      <div className="student-page">
+        <StudentHeader />
+        <main className="student-main">
+          <h1>Reporting connection needs setup</h1>
+          <p role="alert">{config.message}</p>
+        </main>
+      </div>
+    );
+  return <ConnectedStudentPage config={config.project} {...props} />;
 }

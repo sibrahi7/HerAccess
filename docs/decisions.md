@@ -1,5 +1,57 @@
 # CTC Stock Reporting — Decisions Log (Project copy)
 
+## WRC staff access and development database — December 24, 2026
+
+Salma approved creating `heraccess-dev` in the existing WRC Supabase organization, and requested protected access for Kimberly and approved WRC staff. The development project now exists. WRC report notifications, invitations, weekly mail, backups and live deployment are not enabled by this step.
+
+- In database mode, `/staff` uses Supabase email-code sign-in. Sessions persist until sign-out, and sign-out remains visible while accessing staff data. Database requests check the current approved account on every call. The app does not authorize anyone from editable user metadata or merely from an `@emich.edu` domain.
+- The two administrator addresses were approved in the development database, not embedded in public source, migration files or client environment variables. Admins can list, approve, remove and change roles of other staff. Adding an approved address sends no invitation.
+- Auth account creation and authentication-token changes are checked against the approved list by a database trigger. Every staff request additionally checks an existing confirmed Auth user and the current active approved row. Removing access therefore denies subsequent database requests even if a client still holds an old access token.
+- The permanent-admin and last-active-admin protections are enforced in the database, and staff-list changes are audited. The official permanent WRC inbox still needs to be designated before a live launch; personal admin access is not a substitute for that organizational account.
+- The separate repair workflow adds `staff_issue_resolutions` to the original six tables. A repair confirmation is append-only and never clears stock warnings; restocks never close technical issues. Browser pages call six RPCs implemented for this stage: `get_location_statuses`, `submit_report`, `get_staff_overview`, `get_recent_activity`, `log_station_action` (restock or repair), and `manage_staff`. The two job-only requests remain deferred with their jobs.
+- All raw tables have RLS and no client table privileges. Exposed RPC facades are SECURITY INVOKER; narrowly granted private implementations validate inputs and staff access. Status, report counts, nearest available alternatives and live dashboard summaries are calculated in PostgreSQL. An unreported station without a staff restock shows **No report data**, matching the reviewed demo. An initial confirmed restock is required to claim products are available.
+- The source directory seeds 39 building groups and 59 individually described points. It does not invent initial stock or coordinates. Fourteen ambiguous groups remain pending. PostGIS is installed; cross-building nearest results require confirmed coordinates. Same-building alternatives can work without them, and stations with open technical issues are excluded.
+- The database strictly enforces 30 reports per location per rolling hour using a station row lock. The ten-minute cooldown is a best-effort browser timestamp per station, with no device identifier or fingerprint sent or stored. A strict cross-browser physical-device limit would require a separate privacy decision. Honeypot submissions are silently dropped.
+- Database mode requires explicit client-safe configuration. `.env.example` contains only the development URL and publishable key. Secret/service-role keys are rejected by configuration validation. The official Supabase JavaScript client is pinned for staff Auth and RPCs; public reporting uses only anonymous RPC requests, and staff code remains lazy-loaded.
+- Email delivery and templates must be configured before testing staff sign-in. Both Confirm signup and Magic link templates must contain the six-digit token, and email confirmation must remain enabled. Supabase's built-in email sender is restricted to organization-team addresses; WRC app users do not need Supabase infrastructure access. Configure a proper SMTP sender for other staff before sharing access. Sign-in codes and report-summary notifications are separate features.
+- The development schema passed 29 functional checks with all temporary accounts and reports rolled back. App tests cover configuration, validated responses, sign-in, admin controls and connected reporting. The jsdom test dependency was upgraded to remove the parse5 advisory found during dependency review. Deployment and actual email-code delivery are separate checks and have not been represented as completed.
+
+## Staff dashboard demo — December 23, 2026
+
+Salma's current instruction is to build the WRC-side directory first, connect the database later, and set up access and notifications after showing it to WRC. This supersedes any earlier sequencing that required live setup before reviewing the screens.
+
+- Step 3 replaces the `/staff` shell with a clearly labelled interactive demo. It uses the same 59 individually described supply points as the student directory, including baskets. Eight stations have fictional sample activity; the other 51 show **No report data**, not a claim that products are available.
+- Include building and status filters, summary counts, exact Detroit timestamps, station history, and a recent activity feed labelled **Student report** or **Staff confirmed**. Pending room descriptions remain visible for clarification and are not converted into invented stations.
+- Keep **Mark restocked** and **Mark issue resolved** as separate actions. Both require a confirmation naming the location and accept an optional staff note of up to 500 characters. Restocking resets the sample stock warning and report count without clearing an issue; issue resolution leaves stock and the last restock intact. Both append a demo actor and current timestamp to history; no backdating.
+- All demo changes stay in React memory and reset on refresh. Student report previews are not connected to the staff sample activity. No database, authentication, email, scheduled jobs, persistent browser storage, or WRC messages are configured in this step. Demo access is not a secure staff sign-in.
+- `src/staff/demoDashboard.ts` is a demonstration adapter with precomputed sample snapshots. It is not the production stock-status algorithm. Before launch, replace it with authenticated database requests; enforce status calculations, append-only history, approved staff access, and role rules in the database.
+- Keep the staff route lazy-loaded. Add tests for actual filter and dialog interactions, separate stock/issue transitions, history preservation, empty/error states, escaped notes, Detroit time, and the absence of network/storage writes.
+
+## Location directory update — December 23, 2026
+
+- The eight supplied Changing the Cycle screenshots provide 39 building headings, including combined headings such as Phelps/Sellers. They yield 59 individually described supply points in `src/student/locations.ts`, including wall dispensers and baskets. These are published placement descriptions, not live stock measurements or a physical inventory audit.
+- Demo buildings are removed from the dropdown. The single selector groups the supplied locations by building. Entries describing several unlabelled rooms or floors are disabled and documented for clarification; they must not receive a guessed per-dispenser QR target.
+- Fourteen grouped/ambiguous descriptions remain pending. A pending description can refer to several physical supply points, so 59 plus 14 is not a campus-wide dispenser count. Fixtures described as coming soon stay out of active choices.
+- Preserve Main floor, Ground floor, and explicitly numbered floors as written. Never infer a floor from Room 108 or Room 132. Missing floor fields remain null.
+- Each selectable point has an explicit stable identifier, used by `/?location=...`. Changing the dropdown updates that location link; opening a link preselects the matching point. Reject unknown identifiers and conflicting location parameters.
+- The map link and its export were inaccessible in this session. All coordinates remain null; the map viewport center is not a station position. Import a WRC-provided KML/KMZ or coordinate table before implementing nearest-location calculations in the database.
+- A published app URL is required before generating printable QR codes. The current package provides relative QR-link targets and local testing; it does not publish the site or create production QR labels.
+- Reporting still uses the explicitly labelled unsent preview until the Supabase requests are implemented. Real names in the dropdown do not imply that reports are saved or emailed.
+- Add jsdom only as a development dependency for real DOM interaction tests. `npm test` now fails when no test files are present, avoiding the previous misleading empty test run.
+
+## User updates — December 22, 2026
+
+These updates from Salma supersede conflicting wording in the historical sections below. The linked external document has not been updated by this change.
+
+- Student choices: **Empty**, **Running low**, and **Needs attention**. Remove the old **Stocked** choice.
+- **Needs attention** opens an optional problem note. No note is collected for Empty or Running low. Keep personal information out of notes.
+- Each dispenser gets a unique location identifier in its QR link. Website visitors use the same location dropdown. Verify real locations with WRC before printing labels; use obvious placeholders until then.
+- Staff have separate **Mark restocked** and **Mark issue resolved** actions. A restock clears stock warnings only; resolving a mechanical problem leaves stock warnings intact. Both record the actor and time and preserve history. Revise the database/API contract for the additional action before backend work begins.
+- Do not recommend a station with an unresolved mechanical problem as an available alternative.
+- Send the WRC summary **Monday at 9:00 a.m. America/Detroit**, including daylight-saving changes. The recipient inbox still needs confirmation. This is an application email job, not a ChatGPT reminder.
+- The uploaded four-page **Changing the Cycle Reporting** PDF is the visual reference. Its old Stocked choice, EMU sign-in wording, and example email dates are superseded by the current requirements.
+- Step 1 is a clearly labelled local student-screen preview with self-hosted Poppins. It sends no reports or emails, stores no student/device identifiers, and does not calculate live stock or nearest-location results in the browser. Backend, staff access/actions, live recommendations, weekly mail, and backup remain subsequent steps.
+
 Last synced: Nov 1, 2026. This is a copy of the live decisions doc: https://claude.ai/artifact/W7CX9MSjbethgQopANmui8 — the live doc is the source of truth. Claude refreshes this copy each time a section locks.
 
 ## Instructions for any Claude chat in this Project
@@ -572,3 +624,16 @@ No longer needed from WRC: a WRC-owned account (replaced by the project Gmail) a
 | Nov 1, 2026 | Section 3 (Auth & roles) locked: one-time 6-digit email codes, approved staff list, staff vs admin roles, six hard rules. Email setup (section 9) pulled forward. |
 | Nov 1, 2026 | Section 2 (Website build & hosting) locked: React + Vite + TypeScript, one site with `/` and `/staff`, Cloudflare hosting under the project Gmail. |
 | Nov 1, 2026 | Doc created. Section 1 (Architecture) locked: Supabase, project Gmail ownership, repo on Salma's GitHub, vault + 2FA, daily Sheets export. Email sending parked. |
+
+
+## December 25, 2026 — database-connected website only
+
+The owner's current instruction retires the unsent student preview and simulated staff dashboard. Both public and staff routes now require the database connection. An absent configuration or an old `demo` setting produces a clear setup error, never sample data or local-only action success. The staff dashboard requires an authenticated database overview and uses server-provided status and summary counts. Only test fixtures retain sample state.
+
+Student dropdown options and staff building filters are derived from the returned database directory. Newly configured buildings do not require a frontend catalog change. Unconfirmed catalog descriptions remain informational; no unverified stations or coordinates are invented.
+
+The Mac installer backs up managed files and existing `.env.local` outside the Git project, preserves unrelated environment settings, creates a feature branch and applies only public connection values. It runs tests and a read-only API check. It neither changes hosted database schema nor sends any email.
+
+Custom SMTP, the two code templates and a six-digit OTP setting were saved in Supabase on December 24. Actual email delivery and the first real staff browser session still require verification. WRC report alerts, weekly mail and backups remain off until the previously agreed review/setup.
+
+The current connected project remains `heraccess-dev`, with persisted records rather than simulated status. A production URL, organizational ownership, the permanent WRC inbox and confirmed coordinates are still required for a campus launch. The owner's target for a working website is within two weeks (January 8, 2027).
